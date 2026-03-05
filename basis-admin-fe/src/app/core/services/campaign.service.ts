@@ -10,8 +10,8 @@ export interface Campaign {
   status: string;
   total_budget: number;
   current_exposure: number;
-  start_date?: number;
-  end_date?: number;
+  start_date?: number | null;
+  end_date?: number | null;
 }
 
 interface ApiResponse<T> {
@@ -48,12 +48,15 @@ export class CampaignService {
   }
 
   createCampaign(campaign: Campaign): Observable<Campaign> {
-    // The API expects merchant_id to be in the URL path, not the payload for POST
     const url = `${environment.apiUrl}/v1/merchants/${campaign.merchant_id}/campaigns`;
-    const postPayload = { ...campaign }; // Shallow copy campaign data
-    delete postPayload.id; // Remove id if it exists, as it's not needed for creation
+    // Backend expects int64 for dates, send 0 for null/empty dates
+    const payload = {
+      ...campaign,
+      start_date: campaign.start_date === null ? 0 : campaign.start_date,
+      end_date: campaign.end_date === null ? 0 : campaign.end_date
+    };
 
-    return this.http.post<ApiResponse<Campaign>>(url, postPayload).pipe(
+    return this.http.post<ApiResponse<Campaign>>(url, payload).pipe(
       map(response => {
         if (response.error && response.error.length > 0) {
           throw new Error(response.error[0].message);
@@ -65,7 +68,13 @@ export class CampaignService {
 
   updateCampaign(campaign: Campaign): Observable<Campaign> {
     const url = `${environment.apiUrl}/v1/merchants/${campaign.merchant_id}/campaigns/${campaign.id}`;
-    return this.http.put<ApiResponse<Campaign>>(url, campaign).pipe(
+    // Backend expects int64 for dates, send 0 for null/empty dates
+    const payload = {
+      ...campaign,
+      start_date: campaign.start_date === null ? 0 : campaign.start_date,
+      end_date: campaign.end_date === null ? 0 : campaign.end_date
+    };
+    return this.http.put<ApiResponse<Campaign>>(url, payload).pipe(
       map(response => {
         if (response.error && response.error.length > 0) {
           throw new Error(response.error[0].message);
