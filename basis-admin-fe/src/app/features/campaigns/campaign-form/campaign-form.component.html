@@ -1,0 +1,62 @@
+<div class="container-fluid">
+  <div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">{{ isEditMode ? 'Edit' : 'Create' }} Campaign</h1>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-8">
+      <div class="card shadow mb-4">
+        <div class="card-header py-3">
+          <h6 class="m-0 font-weight-bold text-primary">Campaign Details</h6>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="campaignForm" (ngSubmit)="onSubmit()">
+            <div *ngIf="errorMessage" class="alert alert-danger">
+              {{ errorMessage }}
+            </div>
+
+            <div class="mb-3">
+              <label for="name" class="form-label">Campaign Name <span class="text-danger">*</span></label>
+              <input type="text" id="name" formControlName="name" class="form-control"
+                [ngClass]="{'is-invalid': campaignForm.get('name')?.invalid && campaignForm.get('name')?.touched}">
+              <div class="invalid-feedback">Campaign name is required.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
+              <select id="status" formControlName="status" class="form-select form-control">
+                <option value="active">Active</option>
+                <option value="paused">Paused</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="total_budget" class="form-label">Total Budget <span class="text-danger">*</span></label>
+              <input type="number" id="total_budget" formControlName="total_budget" class="form-control"
+                [ngClass]="{'is-invalid': campaignForm.get('total_budget')?.invalid && campaignForm.get('total_budget')?.touched}">
+              <div class="invalid-feedback">Total budget is required and must be a positive number.</div>
+            </div>
+
+            <div class="mb-4">
+              <label for="start_date" class="form-label">Start Date</label>
+              <input type="date" id="start_date" formControlName="start_date" class="form-control">
+            </div>
+            
+            <div class="mb-4">
+              <label for="end_date" class="form-label">End Date</label>
+              <input type="date" id="end_date" formControlName="end_date" class="form-control">
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+              <button type="submit" class="btn btn-primary" [disabled]="campaignForm.invalid || saving">
+                <span *ngIf="saving" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                {{ isEditMode ? 'Update' : 'Create' }} Campaign
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
