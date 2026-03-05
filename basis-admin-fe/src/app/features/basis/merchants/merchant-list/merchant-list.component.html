@@ -1,0 +1,61 @@
+<div class="container-fluid">
+  <!-- Page Heading -->
+  <h1 class="h3 mb-2 text-gray-800">Merchants</h1>
+  <p class="mb-4">Manage the retail organizations registered on the platform.</p>
+
+  <!-- DataTales Example -->
+  <div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+      <h6 class="m-0 font-weight-bold text-primary">All Merchants</h6>
+      <button class="btn btn-primary btn-sm" (click)="addMerchant()">
+        <i class="fas fa-plus fa-sm text-white-50"></i> Add Merchant
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Slug</th>
+              <th>Status</th>
+              <th>Created At</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="loading">
+              <td colspan="5" class="text-center py-4">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="!loading && merchants.length === 0">
+              <td colspan="5" class="text-center py-4">No merchants found.</td>
+            </tr>
+            <tr *ngFor="let m of merchants">
+              <td class="align-middle">{{ m.name }}</td>
+              <td class="align-middle"><code>{{ m.slug }}</code></td>
+              <td class="align-middle">
+                <span class="badge" [ngClass]="{
+                  'bg-success': m.status === 'active', 
+                  'bg-warning text-dark': m.status === 'onboarding', 
+                  'bg-danger': m.status === 'suspended'
+                }">
+                  {{ m.status | uppercase }}
+                </span>
+              </td>
+              <td class="align-middle">{{ m.created_at | date:'shortDate' }}</td>
+              <td class="align-middle">
+                <button class="btn btn-info btn-sm me-2" (click)="editMerchant(m.id)">
+                  <i class="fas fa-edit"></i> Edit
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
