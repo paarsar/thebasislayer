@@ -11,8 +11,8 @@ const (
 
 type User struct {
 	Base
-	MerchantID     *string  `gorm:"index" json:"merchant_id"` // NULL for Basis Ops
-	Email          string   `gorm:"uniqueIndex;not null" json:"email"`
+	MerchantID     *string  `gorm:"uniqueIndex:idx_merchant_email;index" json:"merchant_id"` // NULL for Basis Ops
+	Email          string   `gorm:"uniqueIndex:idx_merchant_email;not null" json:"email"`
 	PasswordHash   string   `gorm:"not null" json:"-"`
 	FirstName      string   `json:"first_name"`
 	LastName       string   `json:"last_name"`
