@@ -30,9 +30,9 @@ const routes: Routes = [
           { path: 'admins/new', component: MerchantAdminFormComponent },
           { path: 'admins/:adminId/edit', component: MerchantAdminFormComponent },
           // Campaign routes nested here
+          { path: 'campaigns/new', component: CampaignFormComponent }, // Route for creating a new campaign
           { path: 'campaigns', component: CampaignListComponent },
-          { path: 'campaigns/:campaignId', component: CampaignDetailsComponent },
-          { path: 'campaigns/new', component: CampaignFormComponent } // Route for creating a new campaign
+          { path: 'campaigns/:campaignId', component: CampaignDetailsComponent }
         ]
       },
       { path: 'merchants/:id/edit', component: MerchantFormComponent },
