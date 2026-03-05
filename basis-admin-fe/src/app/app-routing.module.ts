@@ -8,6 +8,7 @@ import { MerchantListComponent } from './features/basis/merchants/merchant-list/
 import { MerchantFormComponent } from './features/basis/merchants/merchant-form/merchant-form.component';
 import { MerchantDetailsComponent } from './features/shared/merchant-details/merchant-details.component';
 import { MerchantAdminFormComponent } from './features/shared/merchant-admin-form/merchant-admin-form.component';
+import { MerchantDetailsDashboardComponent } from './features/shared/merchant-details-dashboard/merchant-details-dashboard.component';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -22,7 +23,7 @@ const routes: Routes = [
         path: 'merchants/:id', 
         component: MerchantDetailsComponent,
         children: [
-          { path: '', redirectTo: 'admins/new', pathMatch: 'full' },
+          { path: '', component: MerchantDetailsDashboardComponent },
           { path: 'admins/new', component: MerchantAdminFormComponent }
         ]
       },
@@ -39,7 +40,7 @@ const routes: Routes = [
         path: 'settings', 
         component: MerchantDetailsComponent,
         children: [
-          { path: '', redirectTo: 'admins/new', pathMatch: 'full' },
+          { path: '', component: MerchantDetailsDashboardComponent },
           { path: 'admins/new', component: MerchantAdminFormComponent }
         ]
       },

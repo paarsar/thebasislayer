@@ -1,0 +1,75 @@
+<div class="row">
+  <!-- Admins List Card -->
+  <div class="col-lg-6 mb-4">
+    <div class="card shadow mb-4 h-100">
+      <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+        <h6 class="m-0 font-weight-bold text-primary">Merchant Admins</h6>
+        <button class="btn btn-sm btn-primary" (click)="addAdmin()">
+          <i class="fas fa-plus fa-sm text-white-50"></i> Add Admin
+        </button>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-bordered" width="100%" cellspacing="0">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Joined</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngIf="admins.length === 0">
+                <td colspan="3" class="text-center py-3">No admins found.</td>
+              </tr>
+              <tr *ngFor="let admin of admins">
+                <td>{{ admin.first_name }} {{ admin.last_name }}</td>
+                <td>{{ admin.email }}</td>
+                <td>{{ admin.created_at | date:'shortDate' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Campaigns List Card -->
+  <div class="col-lg-6 mb-4">
+    <div class="card shadow mb-4 h-100">
+      <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+        <h6 class="m-0 font-weight-bold text-primary">Active Campaigns</h6>
+        <button class="btn btn-sm btn-success" (click)="addCampaign()">
+          <i class="fas fa-plus fa-sm text-white-50"></i> Add Campaign
+        </button>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-bordered" width="100%" cellspacing="0">
+            <thead>
+              <tr>
+                <th>Campaign</th>
+                <th>Status</th>
+                <th>Exposure / Budget</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngIf="campaigns.length === 0">
+                <td colspan="3" class="text-center py-3">No campaigns found.</td>
+              </tr>
+              <tr *ngFor="let cam of campaigns">
+                <td>{{ cam.name }}</td>
+                <td>
+                  <span class="badge" [ngClass]="{'bg-success': cam.status === 'active', 'bg-warning text-dark': cam.status === 'paused'}">
+                    {{ cam.status | uppercase }}
+                  </span>
+                </td>
+                <td>{{ cam.exposure }} / {{ cam.budget }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

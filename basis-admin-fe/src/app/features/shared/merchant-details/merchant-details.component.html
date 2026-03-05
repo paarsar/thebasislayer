@@ -3,12 +3,11 @@
   <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h3 mb-0 text-gray-800">Merchant Details</h1>
     <div>
-      <a *ngIf="isBasisOps" routerLink="/basis/merchants/new" class="btn btn-sm btn-success shadow-sm me-2">
-        <i class="fas fa-plus fa-sm text-white-50"></i> Add Merchant
+
+      <a routerLink="basis/merchants/{{merchantId}}/admins/new" class="btn btn-sm btn-success shadow-sm me-2">
+        <i class="fas fa-plus fa-sm text-white-50"></i> Add Admin
       </a>
-      <a routerLink="/merchant/campaigns/new" class="btn btn-sm btn-success shadow-sm me-2">
-        <i class="fas fa-plus fa-sm text-white-50"></i> Add Campaign
-      </a>
+
       <button *ngIf="isBasisOps && merchant" class="btn btn-sm btn-primary shadow-sm" (click)="editMerchant()">
         <i class="fas fa-edit fa-sm text-white-50"></i> Edit Merchant
       </button>
@@ -21,43 +20,6 @@
     </div>
   </div>
 
-  <!-- Quick Access Cards -->
-  <div class="row mb-4" *ngIf="!loading && merchant">
-    <div class="col-xl-3 col-md-6 mb-4" *ngIf="isBasisOps">
-      <div class="card border-left-info shadow h-100 py-2" routerLink="/basis/merchants" style="cursor: pointer;">
-        <div class="card-body">
-          <div class="row no-gutters align-items-center">
-            <div class="col mr-2">
-              <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
-                Platform Directory</div>
-              <div class="h5 mb-0 font-weight-bold text-gray-800">List Merchants</div>
-            </div>
-            <div class="col-auto">
-              <i class="fas fa-store fa-2x text-gray-300"></i>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <div class="col-xl-3 col-md-6 mb-4">
-      <div class="card border-left-warning shadow h-100 py-2" routerLink="/merchant/campaigns" style="cursor: pointer;">
-        <div class="card-body">
-          <div class="row no-gutters align-items-center">
-            <div class="col mr-2">
-              <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
-                Reward Engine</div>
-              <div class="h5 mb-0 font-weight-bold text-gray-800">List Campaigns</div>
-            </div>
-            <div class="col-auto">
-              <i class="fas fa-bullhorn fa-2x text-gray-300"></i>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div class="row" *ngIf="!loading && merchant">
     <!-- Merchant Overview Card -->
     <div class="col-xl-4 col-lg-5">
@@ -66,9 +28,9 @@
           <h6 class="m-0 font-weight-bold text-primary">Overview</h6>
         </div>
         <div class="card-body text-center">
-          <img [src]="merchant.logo_url || 'https://via.placeholder.com/150?text=No+Logo'" 
+          <img [src]="merchant.logo_url || 'https://via.placeholder.com/150?text=No+Logo'"
                class="img-fluid rounded mb-3" alt="Merchant Logo" style="max-height: 150px;" *ngIf="!imageChangedEvent">
-               
+
           <!-- LOGO UPLOAD SECTION -->
           <div *ngIf="isBasisOps || authService.isMerchantAdmin()" class="mb-3 text-start">
              <label class="form-label small fw-bold">Update Logo</label>
@@ -82,16 +44,16 @@
                      [transform]="{scale: scale, rotate: rotation}"
                      (imageCropped)="imageCropped($event)"
                      style="max-height: 200px;"></image-cropper>
-                 
+
                  <div class="d-flex justify-content-center mt-2 mb-2">
                      <button class="btn btn-sm btn-outline-secondary me-1" (click)="rotateLeft()" title="Rotate Left"><i class="fas fa-undo"></i></button>
                      <button class="btn btn-sm btn-outline-secondary me-1" (click)="rotateRight()" title="Rotate Right"><i class="fas fa-redo"></i></button>
                      <button class="btn btn-sm btn-outline-secondary me-1" (click)="zoomOut()" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
                      <button class="btn btn-sm btn-outline-secondary me-1" (click)="zoomIn()" title="Zoom In"><i class="fas fa-search-plus"></i></button>
                  </div>
-                 
+
                  <div *ngIf="uploadError" class="text-danger small mb-2">{{ uploadError }}</div>
-                 
+
                  <div class="d-flex justify-content-center">
                      <button class="btn btn-sm btn-secondary me-2" (click)="cancelUpload()">Cancel</button>
                      <button class="btn btn-sm btn-primary" (click)="uploadLogo()" [disabled]="uploadingLogo || !croppedImageFile">
@@ -100,15 +62,15 @@
                  </div>
              </div>
           </div>
-          
+
           <h4 class="font-weight-bold mb-1">{{ merchant.name }}</h4>
           <p class="text-muted"><code>{{ merchant.slug }}</code></p>
           <hr>
           <div class="d-flex justify-content-between text-left mb-2">
             <strong>Status:</strong>
             <span class="badge" [ngClass]="{
-              'bg-success': merchant.status === 'active', 
-              'bg-warning text-dark': merchant.status === 'onboarding', 
+              'bg-success': merchant.status === 'active',
+              'bg-warning text-dark': merchant.status === 'onboarding',
               'bg-danger': merchant.status === 'suspended'
             }">
               {{ merchant.status | uppercase }}
