@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService, User } from '../../../core/auth.service';
+import { CampaignService, Campaign } from '../../../core/services/campaign.service';
 
 @Component({
   selector: 'app-merchant-details-dashboard',
@@ -12,13 +13,15 @@ export class MerchantDetailsDashboardComponent implements OnInit {
   admins: any[] = [];
   loadingAdmins = true;
 
-  // Mock data for campaigns
-  campaigns = [
-    { id: 'cam_1', name: 'Summer Promo', status: 'active', budget: '$5,000', exposure: '$1,200' },
-    { id: 'cam_2', name: 'Welcome Bonus', status: 'paused', budget: '$10,000', exposure: '$4,500' }
-  ];
+  campaigns: Campaign[] = [];
+  loadingCampaigns = true;
 
-  constructor(private route: ActivatedRoute, private router: Router, private authService: AuthService) {}
+  constructor(
+    private route: ActivatedRoute, 
+    private router: Router, 
+    private authService: AuthService,
+    private campaignService: CampaignService
+  ) {}
 
   ngOnInit(): void {
     // Try to get ID from parent route (Basis Ops) or rely on current user context later
@@ -29,8 +32,10 @@ export class MerchantDetailsDashboardComponent implements OnInit {
 
     if (this.merchantId) {
       this.loadAdmins(this.merchantId);
+      this.loadCampaigns(this.merchantId);
     } else {
       this.loadingAdmins = false;
+      this.loadingCampaigns = false;
     }
   }
 
@@ -44,6 +49,20 @@ export class MerchantDetailsDashboardComponent implements OnInit {
       error: (err) => {
         console.error('Failed to load admins', err);
         this.loadingAdmins = false;
+      }
+    });
+  }
+
+  loadCampaigns(id: string): void {
+    this.loadingCampaigns = true;
+    this.campaignService.getCampaignsByMerchant(id).subscribe({
+      next: (campaigns) => {
+        this.campaigns = campaigns;
+        this.loadingCampaigns = false;
+      },
+      error: (err) => {
+        console.error('Failed to load campaigns', err);
+        this.loadingCampaigns = false;
       }
     });
   }

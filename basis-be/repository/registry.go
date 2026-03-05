@@ -9,6 +9,7 @@ type Registry struct {
 	APIKey   APIKeyRepository
 	Webhook  WebhookRepository
 	Customer CustomerRepository
+	Campaign CampaignRepository
 }
 
 // InitializeRepositories creates and returns a new Registry
@@ -19,5 +20,6 @@ func InitializeRepositories(db *gorm.DB) *Registry {
 		APIKey:   NewGORMAPIKeyRepository(db),
 		Webhook:  NewGORMWebhookRepository(db),
 		Customer: NewGORMCustomerRepository(db),
+		Campaign: NewGORMCampaignRepository(db),
 	}
 }

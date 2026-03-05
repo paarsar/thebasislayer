@@ -15,6 +15,7 @@ type Registry struct {
 	APIKey   *APIKeyController
 	Webhook  *WebhookController
 	Customer *CustomerController
+	Campaign *CampaignController
 }
 
 // InitializeControllers creates and returns a new Controller Registry
@@ -25,6 +26,7 @@ func InitializeControllers(svcs *services.Registry) *Registry {
 		APIKey:   NewAPIKeyController(svcs.APIKey),
 		Webhook:  NewWebhookController(svcs.Webhook),
 		Customer: NewCustomerController(svcs.Customer),
+		Campaign: NewCampaignController(svcs.Campaign),
 	}
 }
 
@@ -82,6 +84,13 @@ func RegisterRoutes(r *gin.Engine, ctrlReg *Registry, jwtSecret string) {
 			
 			// Logo Upload
 			merchantsAdmin.POST("/logo", ctrlReg.Merchant.UploadLogo)
+
+			// Campaigns
+			merchantsAdmin.POST("/campaigns", ctrlReg.Campaign.Create)
+			merchantsAdmin.GET("/campaigns", ctrlReg.Campaign.List)
+			merchantsAdmin.GET("/campaigns/:campaign_id", ctrlReg.Campaign.Get)
+			merchantsAdmin.PUT("/campaigns/:campaign_id", ctrlReg.Campaign.Update)
+			merchantsAdmin.DELETE("/campaigns/:campaign_id", ctrlReg.Campaign.Delete)
 
 			// Integration Sub-routes
 			merchantsAdmin.POST("/keys", ctrlReg.APIKey.Create)
