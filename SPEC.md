@@ -76,8 +76,8 @@ This story tracks the journey of a single transaction from a Customer's swipe to
     - **Caching:** Branding JSON is cached at the Nginx edge for 60 minutes to minimize backend load.
     - **Eviction:** Programmatic eviction is triggered by the `BrandingService` when a merchant's configuration is updated. This is achieved via a `proxy_cache_bypass` directive triggered by a secure internal header.
 - **Role:** **Dynamic Admin Interface**. The UI adapts based on user permissions:
-  - **Basis View:** Onboarding portal for new Merchants and global platform health. Includes a "Merchants" menu item that lists all merchants. This list screen provides the ability to add new merchants and edit existing merchant details.
-  - **Merchant View:** Specialized dashboard for managing the loyalty lifecycle.
+  - **Basis View:** Onboarding portal for new Merchants and global platform health. Includes a "Merchants" menu item that lists all merchants, and a dashboard card for quick access. This view provides the ability to add new merchants, edit existing merchant details, view a unified "Merchant Details" page, and create associated `MERCHANT_ADMIN` users.
+  - **Merchant View:** Specialized dashboard for managing the loyalty lifecycle. Includes a "Settings" view mapping to the unified "Merchant Details" page for self-service organization overview.
 - **BrandingService (Basis Ops Only):**
   - Specialized service within the Admin Dashboard for managing global merchant branding.
   - Controls the colors, logos, and UI assets for all tenants.
