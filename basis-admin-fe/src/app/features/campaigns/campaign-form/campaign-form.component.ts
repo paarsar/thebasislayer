@@ -56,7 +56,7 @@ export class CampaignFormComponent implements OnInit {
           status: campaign.status,
           total_budget: campaign.total_budget,
           start_date: campaign.start_date ? new Date(campaign.start_date * 1000).toISOString().split('T')[0] : '',
-          end_date: campaign.end_date ? new Date(campaign.end_date * 1000).toISOString().split('T')[0] : ''
+          end_date: campaign.end_date ? new Date(campaign.end_date * 1000).toISOString().split('T')[0] : '' // Set to empty string if null or 0 for date input
         });
       },
       error: (err) => {
@@ -71,7 +71,12 @@ export class CampaignFormComponent implements OnInit {
 
     this.saving = true;
     this.errorMessage = '';
-    const campaignData = this.campaignForm.value;
+    let campaignData = { ...this.campaignForm.value };
+
+    // Convert dates to Unix timestamps (seconds) for the backend
+    // Send null if the date is not set to avoid type conversion errors with int64
+    campaignData.start_date = campaignData.start_date ? new Date(campaignData.start_date).getTime() / 1000 : null;
+    campaignData.end_date = campaignData.end_date ? new Date(campaignData.end_date).getTime() / 1000 : null;
 
     if (this.isEditMode && this.campaignId) {
       // Update existing campaign
@@ -86,7 +91,7 @@ export class CampaignFormComponent implements OnInit {
           this.toastService.show('Campaign updated successfully!', 'success');
           this.goBack();
         },
-        error: (err) => {
+        error: (err: any) => {
           this.saving = false;
           this.errorMessage = err.message || 'Failed to update campaign.';
         }
@@ -116,6 +121,6 @@ export class CampaignFormComponent implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['/basis/merchants', this.merchantId]);
+    this.router.navigate(['../'], { relativeTo: this.route });
   }
-}
+  }
