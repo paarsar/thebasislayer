@@ -52,7 +52,7 @@
                       {{ m.status | uppercase }}
                     </span>
                   </td>
-                  <td class="align-middle">{{ m.created_at | date:'shortDate' }}</td>
+                  <td class="align-middle">{{ (m.created_at ? m.created_at * 1000 : null) | date:'shortDate' }}</td>
                   <td class="align-middle">
                     <button class="btn btn-sm btn-outline-primary" (click)="viewMerchant(m.id)">View</button>
                   </td>

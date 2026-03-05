@@ -9,7 +9,7 @@ export interface Merchant {
   slug: string;
   status: string;
   logo_url?: string;
-  created_at?: string;
+  created_at?: number;
 }
 
 @Injectable({

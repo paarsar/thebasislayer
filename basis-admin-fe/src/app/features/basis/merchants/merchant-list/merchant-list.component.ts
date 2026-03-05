@@ -28,8 +28,8 @@ export class MerchantListComponent implements OnInit {
         console.error('Failed to load merchants, using mock data for demo', err);
         // Fallback for demonstration when backend is not running
         this.merchants = [
-          { id: 'mer_123', name: 'Global Mart', slug: 'global-mart', status: 'active', created_at: new Date().toISOString() },
-          { id: 'mer_456', name: 'Coffee Co', slug: 'coffee-co', status: 'onboarding', created_at: new Date().toISOString() }
+          { id: 'mer_123', name: 'Global Mart', slug: 'global-mart', status: 'active', created_at: Math.floor(Date.now() / 1000) },
+          { id: 'mer_456', name: 'Coffee Co', slug: 'coffee-co', status: 'onboarding', created_at: Math.floor(Date.now() / 1000) }
         ];
         this.loading = false;
       }

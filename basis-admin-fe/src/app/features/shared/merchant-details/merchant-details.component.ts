@@ -71,7 +71,7 @@ export class MerchantDetailsComponent implements OnInit {
           slug: 'demo-mock',
           status: 'active',
           logo_url: 'https://via.placeholder.com/150',
-          created_at: new Date().toISOString()
+          created_at: Math.floor(Date.now() / 1000)
         };
         this.loading = false;
       }

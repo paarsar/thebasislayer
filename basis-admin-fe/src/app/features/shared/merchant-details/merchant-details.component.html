@@ -78,7 +78,7 @@
           </div>
           <div class="d-flex justify-content-between text-left">
             <strong>Joined:</strong>
-            <small class="text-muted">{{ merchant.created_at | date:'mediumDate' }}</small>
+            <small class="text-muted">{{ (merchant.created_at ? merchant.created_at * 1000 : null) | date:'mediumDate' }}</small>
           </div>
         </div>
       </div>

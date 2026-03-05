@@ -30,7 +30,7 @@
               <tr *ngFor="let admin of admins">
                 <td>{{ admin.first_name }} {{ admin.last_name }}</td>
                 <td>{{ admin.email }}</td>
-                <td>{{ admin.created_at | date:'shortDate' }}</td>
+                <td>{{ admin.created_at * 1000 | date:'shortDate' }}</td>
               </tr>
             </tbody>
           </table>
