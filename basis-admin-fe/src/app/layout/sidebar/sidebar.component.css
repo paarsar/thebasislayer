@@ -1,0 +1,24 @@
+.transition-width {
+  transition: width 0.3s ease-in-out;
+}
+
+.hide-caret::after {
+  display: none !important;
+}
+
+.nav-link {
+  transition: all 0.2s ease-in-out;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.dropdown-toggle {
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

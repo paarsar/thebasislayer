@@ -8,8 +8,13 @@ import { Router } from '@angular/router';
   styleUrls: ['./sidebar.component.css']
 })
 export class SidebarComponent {
-  
+  isCollapsed = false;
+
   constructor(public authService: AuthService, private router: Router) {}
+
+  toggleSidebar(): void {
+    this.isCollapsed = !this.isCollapsed;
+  }
 
   get isBasisOps(): boolean {
     return this.authService.isBasisOps();

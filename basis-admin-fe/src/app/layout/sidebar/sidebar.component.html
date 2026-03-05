@@ -1,54 +1,79 @@
-<div class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark vh-100" style="width: 280px;">
-  <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
-    <span class="fs-4">The Basis Layer</span>
-  </a>
+<div class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark vh-100 transition-width" 
+     [style.width]="isCollapsed ? '80px' : '280px'">
+     
+  <div class="d-flex align-items-center justify-content-between mb-3 mb-md-0 text-white w-100">
+    <a href="/" class="text-white text-decoration-none d-flex align-items-center" [ngClass]="{'mx-auto': isCollapsed}">
+      <i class="fas fa-layer-group fs-4 text-primary" *ngIf="isCollapsed" title="The Basis Layer"></i>
+      <span class="fs-4 fw-bold text-truncate" *ngIf="!isCollapsed">The Basis Layer</span>
+    </a>
+    <button class="btn btn-sm btn-outline-secondary border-0 text-white" (click)="toggleSidebar()" *ngIf="!isCollapsed">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+  
+  <div class="text-center" *ngIf="isCollapsed">
+    <button class="btn btn-sm btn-outline-secondary border-0 text-white mt-2 mb-3" (click)="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+  </div>
+  
   <hr>
-  <ul class="nav nav-pills flex-column mb-auto">
+  
+  <ul class="nav nav-pills flex-column mb-auto" [ngClass]="{'text-center': isCollapsed}">
     
     <!-- Basis Ops Menu -->
     <ng-container *ngIf="isBasisOps">
-      <li class="nav-item">
-        <a routerLink="/basis" routerLinkActive="active" class="nav-link text-white">
-          <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+      <li class="nav-item mb-1">
+        <a routerLink="/basis" routerLinkActive="active" class="nav-link text-white" [title]="isCollapsed ? 'Dashboard' : ''" [ngClass]="{'px-0': isCollapsed}">
+          <i class="fas fa-tachometer-alt fa-fw" [ngClass]="{'me-2': !isCollapsed}"></i> 
+          <span *ngIf="!isCollapsed">Dashboard</span>
         </a>
       </li>
-      <li>
-        <a routerLink="/basis/merchants" routerLinkActive="active" class="nav-link text-white">
-          <i class="fas fa-users me-2"></i> Merchants
+      <li class="nav-item mb-1">
+        <a routerLink="/basis/merchants" routerLinkActive="active" class="nav-link text-white" [title]="isCollapsed ? 'Merchants' : ''" [ngClass]="{'px-0': isCollapsed}">
+          <i class="fas fa-users fa-fw" [ngClass]="{'me-2': !isCollapsed}"></i> 
+          <span *ngIf="!isCollapsed">Merchants</span>
         </a>
       </li>
     </ng-container>
 
     <!-- Merchant Admin Menu -->
     <ng-container *ngIf="isMerchantAdmin">
-      <li class="nav-item">
-        <a routerLink="/merchant" routerLinkActive="active" class="nav-link text-white">
-          <i class="fas fa-chart-line me-2"></i> Dashboard
+      <li class="nav-item mb-1">
+        <a routerLink="/merchant" routerLinkActive="active" class="nav-link text-white" [title]="isCollapsed ? 'Dashboard' : ''" [ngClass]="{'px-0': isCollapsed}">
+          <i class="fas fa-chart-line fa-fw" [ngClass]="{'me-2': !isCollapsed}"></i> 
+          <span *ngIf="!isCollapsed">Dashboard</span>
         </a>
       </li>
-      <li>
-        <a routerLink="/merchant/campaigns" routerLinkActive="active" class="nav-link text-white">
-          <i class="fas fa-bullhorn me-2"></i> Campaigns
+      <li class="nav-item mb-1">
+        <a routerLink="/merchant/campaigns" routerLinkActive="active" class="nav-link text-white" [title]="isCollapsed ? 'Campaigns' : ''" [ngClass]="{'px-0': isCollapsed}">
+          <i class="fas fa-bullhorn fa-fw" [ngClass]="{'me-2': !isCollapsed}"></i> 
+          <span *ngIf="!isCollapsed">Campaigns</span>
         </a>
       </li>
-      <li>
-        <a routerLink="/merchant/customers" routerLinkActive="active" class="nav-link text-white">
-          <i class="fas fa-user-friends me-2"></i> Customers
+      <li class="nav-item mb-1">
+        <a routerLink="/merchant/customers" routerLinkActive="active" class="nav-link text-white" [title]="isCollapsed ? 'Customers' : ''" [ngClass]="{'px-0': isCollapsed}">
+          <i class="fas fa-user-friends fa-fw" [ngClass]="{'me-2': !isCollapsed}"></i> 
+          <span *ngIf="!isCollapsed">Customers</span>
         </a>
       </li>
-      <li>
-        <a routerLink="/merchant/settings" routerLinkActive="active" class="nav-link text-white">
-          <i class="fas fa-cog me-2"></i> Settings
+      <li class="nav-item mb-1">
+        <a routerLink="/merchant/settings" routerLinkActive="active" class="nav-link text-white" [title]="isCollapsed ? 'Settings' : ''" [ngClass]="{'px-0': isCollapsed}">
+          <i class="fas fa-cog fa-fw" [ngClass]="{'me-2': !isCollapsed}"></i> 
+          <span *ngIf="!isCollapsed">Settings</span>
         </a>
       </li>
     </ng-container>
 
   </ul>
   <hr>
-  <div class="dropdown">
-    <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
-      <img src="https://github.com/mdo.png" alt="" width="32" height="32" class="rounded-circle me-2">
-      <strong>{{ (authService.currentUser | async)?.name }}</strong>
+  <div class="dropdown" [ngClass]="{'d-flex justify-content-center': isCollapsed}">
+    <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" 
+       [ngClass]="{'hide-caret': isCollapsed}"
+       id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false"
+       [title]="isCollapsed ? ((authService.currentUser | async)?.name || '') : ''">
+      <img src="https://github.com/mdo.png" alt="" width="32" height="32" class="rounded-circle" [ngClass]="{'me-2': !isCollapsed}">
+      <strong *ngIf="!isCollapsed" class="text-truncate">{{ (authService.currentUser | async)?.name }}</strong>
     </a>
     <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser1">
       <li><a class="dropdown-item" href="#">Settings</a></li>
