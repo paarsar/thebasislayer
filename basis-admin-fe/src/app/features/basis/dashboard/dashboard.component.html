@@ -9,7 +9,7 @@
   <div class="row">
     <!-- Active Merchants Card -->
     <div class="col-xl-3 col-md-6 mb-4">
-      <div class="card border-left-primary shadow h-100 py-2">
+      <div class="card border-left-primary shadow h-100 py-2" [routerLink]="['/basis/merchants']" style="cursor: pointer;">
         <div class="card-body">
           <div class="row no-gutters align-items-center">
             <div class="col mr-2">
@@ -66,13 +66,13 @@
                   <td>Schnuck Markets</td>
                   <td><span class="badge bg-success">Active</span></td>
                   <td>2023-10-01</td>
-                  <td><button class="btn btn-sm btn-outline-primary">View</button></td>
+                  <td><button class="btn btn-sm btn-outline-primary" [routerLink]="['/basis/merchants']">View All</button></td>
                 </tr>
                 <tr>
                   <td>Coffee Co</td>
                   <td><span class="badge bg-warning text-dark">Onboarding</span></td>
                   <td>2023-10-15</td>
-                  <td><button class="btn btn-sm btn-outline-primary">View</button></td>
+                  <td><button class="btn btn-sm btn-outline-primary" [routerLink]="['/basis/merchants']">View All</button></td>
                 </tr>
               </tbody>
             </table>
