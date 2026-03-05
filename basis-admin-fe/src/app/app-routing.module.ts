@@ -11,6 +11,7 @@ import { MerchantAdminFormComponent } from './features/shared/merchant-admin-for
 import { MerchantDetailsDashboardComponent } from './features/shared/merchant-details-dashboard/merchant-details-dashboard.component';
 import { CampaignListComponent } from './features/campaigns/campaign-list/campaign-list.component';
 import { CampaignDetailsComponent } from './features/campaigns/campaign-details/campaign-details.component';
+import { CampaignFormComponent } from './features/campaigns/campaign-form/campaign-form.component';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
