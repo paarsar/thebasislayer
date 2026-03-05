@@ -70,6 +70,17 @@ export class AuthService {
     );
   }
 
+  register(userData: any): Observable<User> {
+    return this.http.post<{payload: User, error: any[]}>(`${this.apiUrl}/register`, userData).pipe(
+      map(response => {
+        if (response.error && response.error.length > 0) {
+          throw new Error(response.error[0].message);
+        }
+        return response.payload;
+      })
+    );
+  }
+
   logout(): void {
     localStorage.removeItem('currentUser');
     localStorage.removeItem('token');

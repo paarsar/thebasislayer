@@ -6,6 +6,7 @@ import { BasisDashboardComponent } from './features/basis/dashboard/dashboard.co
 import { MerchantDashboardComponent } from './features/merchant/dashboard/dashboard.component';
 import { MerchantListComponent } from './features/basis/merchants/merchant-list/merchant-list.component';
 import { MerchantFormComponent } from './features/basis/merchants/merchant-form/merchant-form.component';
+import { MerchantDetailsComponent } from './features/shared/merchant-details/merchant-details.component';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -16,7 +17,8 @@ const routes: Routes = [
       { path: '', component: BasisDashboardComponent },
       { path: 'merchants', component: MerchantListComponent },
       { path: 'merchants/new', component: MerchantFormComponent },
-      { path: 'merchants/:id', component: MerchantFormComponent },
+      { path: 'merchants/:id', component: MerchantDetailsComponent },
+      { path: 'merchants/:id/edit', component: MerchantFormComponent },
       // Other basis routes
     ]
   },
@@ -25,6 +27,7 @@ const routes: Routes = [
     component: LayoutComponent,
     children: [
       { path: '', component: MerchantDashboardComponent },
+      { path: 'settings', component: MerchantDetailsComponent },
       // Other merchant routes
     ]
   },

@@ -40,7 +40,7 @@ export class MerchantListComponent implements OnInit {
     this.router.navigate(['/basis/merchants/new']);
   }
 
-  editMerchant(id: string | undefined): void {
+  viewMerchant(id: string | undefined): void {
     if (id) {
       this.router.navigate(['/basis/merchants', id]);
     }

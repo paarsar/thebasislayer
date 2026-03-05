@@ -1,0 +1,104 @@
+<div class="container-fluid">
+  <!-- Page Heading -->
+  <div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Merchant Details</h1>
+    <button *ngIf="isBasisOps && merchant" class="btn btn-sm btn-primary shadow-sm" (click)="editMerchant()">
+      <i class="fas fa-edit fa-sm text-white-50"></i> Edit Merchant
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="text-center py-4">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <div class="row" *ngIf="!loading && merchant">
+    <!-- Merchant Overview Card -->
+    <div class="col-xl-4 col-lg-5">
+      <div class="card shadow mb-4">
+        <div class="card-header py-3">
+          <h6 class="m-0 font-weight-bold text-primary">Overview</h6>
+        </div>
+        <div class="card-body text-center">
+          <img [src]="merchant.logo_url || 'https://via.placeholder.com/150?text=No+Logo'" 
+               class="img-fluid rounded mb-3" alt="Merchant Logo" style="max-height: 150px;">
+          <h4 class="font-weight-bold mb-1">{{ merchant.name }}</h4>
+          <p class="text-muted"><code>{{ merchant.slug }}</code></p>
+          <hr>
+          <div class="d-flex justify-content-between text-left mb-2">
+            <strong>Status:</strong>
+            <span class="badge" [ngClass]="{
+              'bg-success': merchant.status === 'active', 
+              'bg-warning text-dark': merchant.status === 'onboarding', 
+              'bg-danger': merchant.status === 'suspended'
+            }">
+              {{ merchant.status | uppercase }}
+            </span>
+          </div>
+          <div class="d-flex justify-content-between text-left mb-2">
+            <strong>ID:</strong>
+            <small class="text-muted">{{ merchant.id }}</small>
+          </div>
+          <div class="d-flex justify-content-between text-left">
+            <strong>Joined:</strong>
+            <small class="text-muted">{{ merchant.created_at | date:'mediumDate' }}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Merchant Admins Management Card -->
+    <div class="col-xl-8 col-lg-7">
+      <div class="card shadow mb-4">
+        <div class="card-header py-3">
+          <h6 class="m-0 font-weight-bold text-primary">Add Merchant Admin</h6>
+        </div>
+        <div class="card-body">
+          <p class="mb-4">Create a new administrator account for this merchant organization. They will use these credentials to access the Merchant Dashboard.</p>
+
+          <div *ngIf="adminSuccess" class="alert alert-success">
+            Merchant Admin created successfully!
+          </div>
+          <div *ngIf="adminError" class="alert alert-danger">
+            {{ adminError }}
+          </div>
+
+          <form [formGroup]="adminForm" (ngSubmit)="onSubmitAdmin()">
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="first_name" class="form-label">First Name <span class="text-danger">*</span></label>
+                <input type="text" id="first_name" class="form-control" formControlName="first_name"
+                  [ngClass]="{'is-invalid': adminForm.get('first_name')?.invalid && adminForm.get('first_name')?.touched}">
+              </div>
+              <div class="col-md-6">
+                <label for="last_name" class="form-label">Last Name <span class="text-danger">*</span></label>
+                <input type="text" id="last_name" class="form-control" formControlName="last_name"
+                  [ngClass]="{'is-invalid': adminForm.get('last_name')?.invalid && adminForm.get('last_name')?.touched}">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+              <input type="email" id="email" class="form-control" formControlName="email"
+                [ngClass]="{'is-invalid': adminForm.get('email')?.invalid && adminForm.get('email')?.touched}">
+              <div class="invalid-feedback">A valid email is required.</div>
+            </div>
+
+            <div class="mb-4">
+              <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
+              <input type="password" id="password" class="form-control" formControlName="password"
+                [ngClass]="{'is-invalid': adminForm.get('password')?.invalid && adminForm.get('password')?.touched}">
+              <div class="invalid-feedback">Password must be at least 8 characters.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" [disabled]="adminForm.invalid || adminLoading">
+              <span *ngIf="adminLoading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              Create Admin
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
