@@ -6,15 +6,28 @@
     </a>
   </div>
 
-
   <div class="row">
     <div class="col-lg-12 mb-4">
       <div class="card shadow mb-4">
-        <div class="card-header py-3">
+        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
           <h6 class="m-0 font-weight-bold text-primary">Merchants</h6>
+          <div>
+            <button class="btn btn-sm btn-outline-primary me-2" [routerLink]="['/basis/merchants']">
+              View All
+            </button>
+            <button class="btn btn-sm btn-primary" (click)="createMerchant()">
+              <i class="fas fa-plus fa-sm text-white-50"></i> Create Merchant
+            </button>
+          </div>
         </div>
         <div class="card-body">
-          <div class="table-responsive">
+          <div *ngIf="loading" class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+          </div>
+          
+          <div class="table-responsive" *ngIf="!loading">
             <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
               <thead>
                 <tr>
@@ -25,17 +38,24 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>Schnuck Markets</td>
-                  <td><span class="badge bg-success">Active</span></td>
-                  <td>2023-10-01</td>
-                  <td><button class="btn btn-sm btn-outline-primary" [routerLink]="['/basis/merchants']">View All</button></td>
+                <tr *ngIf="merchants.length === 0">
+                  <td colspan="4" class="text-center py-4">No merchants found. Create one to get started.</td>
                 </tr>
-                <tr>
-                  <td>Coffee Co</td>
-                  <td><span class="badge bg-warning text-dark">Onboarding</span></td>
-                  <td>2023-10-15</td>
-                  <td><button class="btn btn-sm btn-outline-primary" [routerLink]="['/basis/merchants']">View All</button></td>
+                <tr *ngFor="let m of merchants">
+                  <td class="align-middle fw-bold">{{ m.name }}</td>
+                  <td class="align-middle">
+                    <span class="badge" [ngClass]="{
+                      'bg-success': m.status === 'active', 
+                      'bg-warning text-dark': m.status === 'onboarding', 
+                      'bg-danger': m.status === 'suspended'
+                    }">
+                      {{ m.status | uppercase }}
+                    </span>
+                  </td>
+                  <td class="align-middle">{{ m.created_at | date:'shortDate' }}</td>
+                  <td class="align-middle">
+                    <button class="btn btn-sm btn-outline-primary" (click)="viewMerchant(m.id)">View</button>
+                  </td>
                 </tr>
               </tbody>
             </table>
