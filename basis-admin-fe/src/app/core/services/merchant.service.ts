@@ -16,7 +16,7 @@ export interface Merchant {
   providedIn: 'root'
 })
 export class MerchantService {
-  private apiUrl = environment.apiUrl + '/merchants';
+  private apiUrl = environment.apiUrl + '/v1/merchants';
 
   constructor(private http: HttpClient) { }
 
