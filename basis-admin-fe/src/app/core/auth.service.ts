@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, Observable, map, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export enum UserType {
   BASIS_OPS = 'BASIS_OPS',
@@ -9,9 +11,19 @@ export enum UserType {
 export interface User {
   id: string;
   email: string;
-  roles: string[];
-  merchantId?: string;
-  name: string;
+  type: UserType;
+  merchant_id?: string;
+  first_name: string;
+  last_name: string;
+  name?: string;
+}
+
+export interface AuthResponse {
+  payload: {
+    token: string;
+    user: User;
+  };
+  error: any[];
 }
 
 @Injectable({
@@ -20,9 +32,9 @@ export interface User {
 export class AuthService {
   private currentUserSubject: BehaviorSubject<User | null>;
   public currentUser: Observable<User | null>;
+  private apiUrl = environment.apiUrl + '/auth';
 
-  constructor() {
-    // Check localStorage for persisted user session
+  constructor(private http: HttpClient) {
     const storedUser = localStorage.getItem('currentUser');
     this.currentUserSubject = new BehaviorSubject<User | null>(storedUser ? JSON.parse(storedUser) : null);
     this.currentUser = this.currentUserSubject.asObservable();
@@ -32,41 +44,43 @@ export class AuthService {
     return this.currentUserSubject.value;
   }
 
-  login(email: string): void {
-    let user: User;
+  public getToken(): string | null {
+    return localStorage.getItem('token');
+  }
 
-    // Simulate backend logic where role is determined by the user record
-    if (email.includes('ops')) {
-      user = {
-        id: 'usr_basis_ops_1',
-        email: 'ops@thebasislayer.com',
-        roles: ['BASIS_OPS'],
-        name: 'Basis Admin'
-      };
-    } else {
-      user = {
-        id: 'usr_merchant_1',
-        email: 'admin@coffee-co.com',
-        roles: ['MERCHANT_ADMIN'],
-        merchantId: 'mer_coffee_co_1',
-        name: 'Coffee Co Admin'
-      };
-    }
+  login(email: string, password: string): Observable<User> {
+    return this.http.post<AuthResponse>(`${this.apiUrl}/login`, { email, password }).pipe(
+      map(response => {
+        if (response.error && response.error.length > 0) {
+          throw new Error(response.error[0].message);
+        }
+        
+        const token = response.payload.token;
+        const user = response.payload.user;
+        
+        // Add a combined name field for UI convenience
+        user.name = `${user.first_name} ${user.last_name}`;
 
-    localStorage.setItem('currentUser', JSON.stringify(user));
-    this.currentUserSubject.next(user);
+        localStorage.setItem('token', token);
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        this.currentUserSubject.next(user);
+        
+        return user;
+      })
+    );
   }
 
   logout(): void {
     localStorage.removeItem('currentUser');
+    localStorage.removeItem('token');
     this.currentUserSubject.next(null);
   }
 
   isBasisOps(): boolean {
-    return this.currentUserValue?.roles.includes('BASIS_OPS') || false;
+    return this.currentUserValue?.type === UserType.BASIS_OPS || false;
   }
 
   isMerchantAdmin(): boolean {
-    return this.currentUserValue?.roles.includes('MERCHANT_ADMIN') || false;
+    return this.currentUserValue?.type === UserType.MERCHANT_ADMIN || false;
   }
 }

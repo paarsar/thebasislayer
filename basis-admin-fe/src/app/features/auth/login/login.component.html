@@ -14,6 +14,9 @@
                     <h1 class="h4 text-gray-900 mb-4">Welcome to The Basis Layer</h1>
                   </div>
                   <form class="user" (ngSubmit)="login()">
+                    <div *ngIf="errorMessage" class="alert alert-danger mb-3">
+                      {{ errorMessage }}
+                    </div>
                     <div class="form-group mb-3">
                       <input type="email" name="email" [(ngModel)]="email" class="form-control form-control-user"
                         id="exampleInputEmail" aria-describedby="emailHelp"
@@ -25,8 +28,9 @@
                     </div>
                     
                     <div class="d-grid gap-2">
-                      <button type="submit" class="btn btn-primary btn-user btn-block">
-                        Login
+                      <button type="submit" class="btn btn-primary btn-user btn-block" [disabled]="loading">
+                        <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                        {{ loading ? 'Logging in...' : 'Login' }}
                       </button>
                     </div>
                     <hr>

@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -12,6 +12,7 @@ import { BasisDashboardComponent } from './features/basis/dashboard/dashboard.co
 import { MerchantDashboardComponent } from './features/merchant/dashboard/dashboard.component';
 import { MerchantListComponent } from './features/basis/merchants/merchant-list/merchant-list.component';
 import { MerchantFormComponent } from './features/basis/merchants/merchant-form/merchant-form.component';
+import { AuthInterceptor } from './core/auth.interceptor';
 
 @NgModule({
   declarations: [
@@ -31,7 +32,9 @@ import { MerchantFormComponent } from './features/basis/merchants/merchant-form/
     FormsModule,
     ReactiveFormsModule
   ],
-  providers: [],
+  providers: [
+    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
