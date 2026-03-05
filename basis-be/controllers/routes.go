@@ -63,6 +63,14 @@ func RegisterRoutes(r *gin.Engine, ctrlReg *Registry, jwtSecret string) {
 			})
 		}
 
+		// User Routes
+		users := v1.Group("/users/:id")
+		{
+			users.GET("", ctrlReg.Auth.GetUser)
+			users.PUT("", ctrlReg.Auth.UpdateUser)
+			users.PUT("/password", ctrlReg.Auth.ChangePassword)
+		}
+
 		// Merchant Administrative Routes (Basis Ops Only)
 		merchantsOps := v1.Group("/merchants")
 		merchantsOps.Use(middleware.RoleMiddleware(models.UserTypeBasisOps))
