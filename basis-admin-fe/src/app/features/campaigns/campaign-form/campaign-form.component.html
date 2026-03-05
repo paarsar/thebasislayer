@@ -1,13 +1,14 @@
 <div class="container-fluid">
-  <div class="d-sm-flex align-items-center justify-content-between mb-4">
+  <!--<div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h3 mb-0 text-gray-800">{{ isEditMode ? 'Edit' : 'Create' }} Campaign</h1>
-  </div>
+  </div> -->
 
   <div class="row">
-    <div class="col-lg-8">
+    <div class="col-lg-12">
       <div class="card shadow mb-4">
-        <div class="card-header py-3">
-          <h6 class="m-0 font-weight-bold text-primary">Campaign Details</h6>
+        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+          <h6 class="m-0 font-weight-bold text-primary">{{ isEditMode ? 'Edit' : 'Add' }} Campaign</h6>
+          <button class="btn btn-sm btn-outline-secondary" (click)="goBack()">Cancel</button>
         </div>
         <div class="card-body">
           <form [formGroup]="campaignForm" (ngSubmit)="onSubmit()">
@@ -41,10 +42,9 @@
               <label for="start_date" class="form-label">Start Date</label>
               <input type="date" id="start_date" formControlName="start_date" class="form-control">
             </div>
-            
             <div class="mb-4">
-              <label for="end_date" class="form-label">End Date</label>
-              <input type="date" id="end_date" formControlName="end_date" class="form-control">
+              <label for="description" class="form-label">Description</label>
+              <textarea id="description" formControlName="description" class="form-control" rows="4"></textarea>
             </div>
 
             <div class="d-flex justify-content-between">

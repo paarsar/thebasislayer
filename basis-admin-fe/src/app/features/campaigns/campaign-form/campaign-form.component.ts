@@ -29,7 +29,8 @@ export class CampaignFormComponent implements OnInit {
       status: ['paused', Validators.required],
       total_budget: [0, [Validators.required, Validators.min(0)]],
       start_date: [''],
-      end_date: ['']
+      end_date: [''],
+      description: [''] // Add description field
     });
   }
 
@@ -115,6 +116,6 @@ export class CampaignFormComponent implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['../'], { relativeTo: this.route });
+    this.router.navigate(['/basis/merchants', this.merchantId]);
   }
 }
