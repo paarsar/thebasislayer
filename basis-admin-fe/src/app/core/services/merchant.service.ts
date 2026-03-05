@@ -35,4 +35,10 @@ export class MerchantService {
   updateMerchant(id: string, merchant: Merchant): Observable<{payload: Merchant, error: any[]}> {
     return this.http.put<{payload: Merchant, error: any[]}>(`${this.apiUrl}/${id}`, merchant);
   }
+
+  uploadLogo(id: string, file: File): Observable<{payload: Merchant, error: any[]}> {
+    const formData = new FormData();
+    formData.append('logo', file);
+    return this.http.post<{payload: Merchant, error: any[]}>(`${this.apiUrl}/${id}/logo`, formData);
+  }
 }

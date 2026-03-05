@@ -3,6 +3,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MerchantService, Merchant } from '../../../core/services/merchant.service';
 import { AuthService, UserType } from '../../../core/auth.service';
+import { ImageCroppedEvent } from 'ngx-image-cropper';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-merchant-details',
@@ -14,6 +16,7 @@ export class MerchantDetailsComponent implements OnInit {
   loading = true;
   merchantId: string | null = null;
   isBasisOps = false;
+  apiUrl = environment.apiUrl.replace('/v1', ''); // Used for prepending to relative image URLs
 
   // Add Admin Form
   adminForm: FormGroup;
@@ -21,11 +24,19 @@ export class MerchantDetailsComponent implements OnInit {
   adminSuccess = false;
   adminError = '';
 
+  // Logo Upload State
+  imageChangedEvent: any = '';
+  croppedImageFile: File | null = null;
+  uploadingLogo = false;
+  uploadError = '';
+  scale = 1;
+  rotation = 0;
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private merchantService: MerchantService,
-    private authService: AuthService,
+    public authService: AuthService,
     private fb: FormBuilder
   ) {
     this.adminForm = this.fb.group({
@@ -60,6 +71,10 @@ export class MerchantDetailsComponent implements OnInit {
     this.merchantService.getMerchant(id).subscribe({
       next: (res: {payload: Merchant}) => {
         this.merchant = res.payload;
+        // Prefix logo URL if it is a relative path
+        if (this.merchant.logo_url && this.merchant.logo_url.startsWith('/images')) {
+          this.merchant.logo_url = this.apiUrl + this.merchant.logo_url;
+        }
         this.loading = false;
       },
       error: (err: any) => {
@@ -84,6 +99,67 @@ export class MerchantDetailsComponent implements OnInit {
       this.router.navigate(['/basis/merchants', this.merchant.id, 'edit']);
     }
   }
+
+  // --- Image Cropper Methods ---
+
+  fileChangeEvent(event: any): void {
+      this.imageChangedEvent = event;
+      this.croppedImageFile = null;
+      this.scale = 1;
+      this.rotation = 0;
+  }
+  
+  imageCropped(event: ImageCroppedEvent) {
+      if (event.blob) {
+         this.croppedImageFile = new File([event.blob], 'logo.png', { type: 'image/png' });
+      }
+  }
+
+  zoomOut() {
+      this.scale -= .1;
+  }
+  
+  zoomIn() {
+      this.scale += .1;
+  }
+  
+  rotateLeft() {
+      this.rotation -= 90;
+  }
+  
+  rotateRight() {
+      this.rotation += 90;
+  }
+  
+  cancelUpload() {
+      this.imageChangedEvent = '';
+      this.croppedImageFile = null;
+      this.uploadError = '';
+  }
+  
+  uploadLogo() {
+      if (!this.merchantId || !this.croppedImageFile) return;
+      
+      this.uploadingLogo = true;
+      this.uploadError = '';
+      
+      this.merchantService.uploadLogo(this.merchantId, this.croppedImageFile).subscribe({
+          next: (res) => {
+              this.merchant = res.payload;
+              if (this.merchant?.logo_url && this.merchant.logo_url.startsWith('/images')) {
+                this.merchant.logo_url = this.apiUrl + this.merchant.logo_url;
+              }
+              this.uploadingLogo = false;
+              this.cancelUpload();
+          },
+          error: (err) => {
+              this.uploadingLogo = false;
+              this.uploadError = err.message || 'Failed to upload logo.';
+          }
+      });
+  }
+
+  // --- Admin Form Methods ---
 
   onSubmitAdmin(): void {
     if (this.adminForm.invalid || !this.merchantId) return;

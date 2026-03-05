@@ -30,11 +30,15 @@ func InitializeControllers(svcs *services.Registry) *Registry {
 
 // RegisterRoutes maps all API endpoints to their respective controllers
 func RegisterRoutes(r *gin.Engine, ctrlReg *Registry, jwtSecret string) {
+	// Serve uploaded files directly from the environment directory
+	r.Static("/images", "../environment")
+
 	// Define Auth Exclusions
 	exclusions := []middleware.AuthExclusion{
 		{Method: "POST", Path: "/v1/auth/register"},
 		{Method: "POST", Path: "/v1/auth/login"},
 		{Method: "GET", Path: "/v1/public/merchants/branding/*"},
+		{Method: "GET", Path: "/images/*"}, // Allow unauthenticated access to images
 	}
 
 	v1 := r.Group("/v1")
@@ -72,6 +76,9 @@ func RegisterRoutes(r *gin.Engine, ctrlReg *Registry, jwtSecret string) {
 			merchantsAdmin.GET("", ctrlReg.Merchant.Get)
 			merchantsAdmin.PUT("", ctrlReg.Merchant.Update)
 			merchantsAdmin.DELETE("", ctrlReg.Merchant.Delete)
+			
+			// Logo Upload
+			merchantsAdmin.POST("/logo", ctrlReg.Merchant.UploadLogo)
 
 			// Integration Sub-routes
 			merchantsAdmin.POST("/keys", ctrlReg.APIKey.Create)

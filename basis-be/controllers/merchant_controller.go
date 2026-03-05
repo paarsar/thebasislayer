@@ -4,7 +4,10 @@ import (
 	"basis-be/common"
 	"basis-be/models"
 	"basis-be/services"
+	"fmt"
 	"net/http"
+	"os"
+	"path/filepath"
 
 	"github.com/gin-gonic/gin"
 )
@@ -15,6 +18,50 @@ type MerchantController struct {
 
 func NewMerchantController(merchantService *services.MerchantService) *MerchantController {
 	return &MerchantController{merchantService: merchantService}
+}
+
+func (ctrl *MerchantController) UploadLogo(c *gin.Context) {
+	id := c.Param("id")
+
+	// Get the merchant to ensure they exist
+	merchant, err := ctrl.merchantService.GetMerchant(id)
+	if err != nil {
+		common.Error(c, http.StatusNotFound, "MERCHANT_NOT_FOUND", "Merchant not found")
+		return
+	}
+
+	// Retrieve the uploaded file
+	file, err := c.FormFile("logo")
+	if err != nil {
+		common.Error(c, http.StatusBadRequest, "INVALID_UPLOAD", "Failed to get logo file")
+		return
+	}
+
+	// Create the directory structure: ../environment/{merchant_id}/logo/
+	uploadDir := filepath.Join("..", "environment", id, "logo")
+	if err := os.MkdirAll(uploadDir, os.ModePerm); err != nil {
+		common.Error(c, http.StatusInternalServerError, "DIRECTORY_CREATION_FAILED", "Could not create directory to save logo")
+		return
+	}
+
+	// Save the file
+	filename := filepath.Base(file.Filename)
+	savePath := filepath.Join(uploadDir, filename)
+	if err := c.SaveUploadedFile(file, savePath); err != nil {
+		common.Error(c, http.StatusInternalServerError, "FILE_SAVE_FAILED", "Could not save uploaded file")
+		return
+	}
+
+	// Update the merchant record with the new logo URL
+	logoURL := fmt.Sprintf("/images/%s/logo/%s", id, filename)
+	merchant.LogoURL = logoURL
+
+	if err := ctrl.merchantService.UpdateMerchant(merchant); err != nil {
+		common.Error(c, http.StatusInternalServerError, "MERCHANT_UPDATE_FAILED", "Failed to update merchant with logo URL")
+		return
+	}
+
+	common.Success(c, merchant)
 }
 
 func (ctrl *MerchantController) Create(c *gin.Context) {
