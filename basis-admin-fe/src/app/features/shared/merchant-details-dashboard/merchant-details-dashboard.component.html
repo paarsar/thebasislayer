@@ -19,7 +19,12 @@
               </tr>
             </thead>
             <tbody>
-              <tr *ngIf="admins.length === 0">
+              <tr *ngIf="loadingAdmins">
+                <td colspan="3" class="text-center py-3">
+                  <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+                </td>
+              </tr>
+              <tr *ngIf="!loadingAdmins && admins.length === 0">
                 <td colspan="3" class="text-center py-3">No admins found.</td>
               </tr>
               <tr *ngFor="let admin of admins">

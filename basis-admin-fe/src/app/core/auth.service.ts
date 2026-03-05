@@ -81,6 +81,17 @@ export class AuthService {
     );
   }
 
+  getMerchantAdmins(merchantId: string): Observable<User[]> {
+    return this.http.get<{payload: User[], error: any[]}>(`${environment.apiUrl}/v1/merchants/${merchantId}/admins`).pipe(
+      map(response => {
+        if (response.error && response.error.length > 0) {
+          throw new Error(response.error[0].message);
+        }
+        return response.payload || [];
+      })
+    );
+  }
+
   logout(): void {
     localStorage.removeItem('currentUser');
     localStorage.removeItem('token');

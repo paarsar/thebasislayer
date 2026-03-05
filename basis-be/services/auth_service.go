@@ -31,6 +31,10 @@ func (s *AuthService) Register(user *models.User, password string) error {
 	return s.userRepo.Create(user)
 }
 
+func (s *AuthService) GetMerchantAdmins(merchantID string) ([]models.User, error) {
+	return s.userRepo.GetByMerchantID(merchantID)
+}
+
 func (s *AuthService) Login(email, password string) (string, *models.User, error) {
 	user, err := s.userRepo.GetByEmail(email)
 	if err != nil {

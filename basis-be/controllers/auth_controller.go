@@ -70,3 +70,15 @@ func (ctrl *AuthController) Login(c *gin.Context) {
 		"user":  user,
 	})
 }
+
+func (ctrl *AuthController) ListAdmins(c *gin.Context) {
+	merchantID := c.Param("id")
+
+	admins, err := ctrl.authService.GetMerchantAdmins(merchantID)
+	if err != nil {
+		common.Error(c, http.StatusInternalServerError, "ADMIN_FETCH_FAILED", err.Error())
+		return
+	}
+
+	common.Success(c, admins)
+}

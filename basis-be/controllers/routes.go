@@ -77,6 +77,9 @@ func RegisterRoutes(r *gin.Engine, ctrlReg *Registry, jwtSecret string) {
 			merchantsAdmin.PUT("", ctrlReg.Merchant.Update)
 			merchantsAdmin.DELETE("", ctrlReg.Merchant.Delete)
 			
+			// Admins
+			merchantsAdmin.GET("/admins", ctrlReg.Auth.ListAdmins)
+			
 			// Logo Upload
 			merchantsAdmin.POST("/logo", ctrlReg.Merchant.UploadLogo)
 

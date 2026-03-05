@@ -9,6 +9,7 @@ type UserRepository interface {
 	Create(user *models.User) error
 	GetByID(id string) (*models.User, error)
 	GetByEmail(email string) (*models.User, error)
+	GetByMerchantID(merchantID string) ([]models.User, error)
 	Update(user *models.User) error
 	Delete(id string) error
 }
@@ -39,6 +40,14 @@ func (r *GORMUserRepository) GetByEmail(email string) (*models.User, error) {
 		return nil, err
 	}
 	return &user, nil
+}
+
+func (r *GORMUserRepository) GetByMerchantID(merchantID string) ([]models.User, error) {
+	var users []models.User
+	if err := r.db.Where("merchant_id = ? AND type = ?", merchantID, models.UserTypeMerchantAdmin).Find(&users).Error; err != nil {
+		return nil, err
+	}
+	return users, nil
 }
 
 func (r *GORMUserRepository) Update(user *models.User) error {
