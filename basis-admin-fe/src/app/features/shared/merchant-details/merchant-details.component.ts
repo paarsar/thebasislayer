@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MerchantService, Merchant } from '../../../core/services/merchant.service';
-import { AuthService, UserType } from '../../../core/auth.service';
+import { AuthService } from '../../../core/auth.service';
 import { ImageCroppedEvent } from 'ngx-image-cropper';
 import { environment } from '../../../../environments/environment';
 
@@ -18,12 +17,6 @@ export class MerchantDetailsComponent implements OnInit {
   isBasisOps = false;
   apiUrl = environment.apiUrl.replace('/v1', ''); // Used for prepending to relative image URLs
 
-  // Add Admin Form
-  adminForm: FormGroup;
-  adminLoading = false;
-  adminSuccess = false;
-  adminError = '';
-
   // Logo Upload State
   imageChangedEvent: any = '';
   croppedImageFile: File | null = null;
@@ -36,16 +29,8 @@ export class MerchantDetailsComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private merchantService: MerchantService,
-    public authService: AuthService,
-    private fb: FormBuilder
-  ) {
-    this.adminForm = this.fb.group({
-      first_name: ['', Validators.required],
-      last_name: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(8)]]
-    });
-  }
+    public authService: AuthService
+  ) {}
 
   ngOnInit(): void {
     this.isBasisOps = this.authService.isBasisOps();
@@ -62,7 +47,6 @@ export class MerchantDetailsComponent implements OnInit {
       this.loadMerchant(this.merchantId);
     } else {
       this.loading = false;
-      this.adminError = 'No valid merchant ID found.';
     }
   }
 
@@ -157,33 +141,5 @@ export class MerchantDetailsComponent implements OnInit {
               this.uploadError = err.message || 'Failed to upload logo.';
           }
       });
-  }
-
-  // --- Admin Form Methods ---
-
-  onSubmitAdmin(): void {
-    if (this.adminForm.invalid || !this.merchantId) return;
-
-    this.adminLoading = true;
-    this.adminSuccess = false;
-    this.adminError = '';
-
-    const payload = {
-      ...this.adminForm.value,
-      type: UserType.MERCHANT_ADMIN,
-      merchant_id: this.merchantId
-    };
-
-    this.authService.register(payload).subscribe({
-      next: () => {
-        this.adminLoading = false;
-        this.adminSuccess = true;
-        this.adminForm.reset();
-      },
-      error: (err: any) => {
-        this.adminLoading = false;
-        this.adminError = err.message || 'Failed to create merchant admin.';
-      }
-    });
   }
 }

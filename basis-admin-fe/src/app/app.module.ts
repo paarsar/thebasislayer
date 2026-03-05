@@ -15,6 +15,7 @@ import { MerchantListComponent } from './features/basis/merchants/merchant-list/
 import { MerchantFormComponent } from './features/basis/merchants/merchant-form/merchant-form.component';
 import { MerchantDetailsComponent } from './features/shared/merchant-details/merchant-details.component';
 import { AuthInterceptor } from './core/auth.interceptor';
+import { MerchantAdminFormComponent } from './features/shared/merchant-admin-form/merchant-admin-form.component';
 
 @NgModule({
   declarations: [
@@ -26,7 +27,8 @@ import { AuthInterceptor } from './core/auth.interceptor';
     MerchantDashboardComponent,
     MerchantListComponent,
     MerchantFormComponent,
-    MerchantDetailsComponent
+    MerchantDetailsComponent,
+    MerchantAdminFormComponent
   ],
   imports: [
     BrowserModule,

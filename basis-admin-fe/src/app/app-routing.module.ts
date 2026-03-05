@@ -7,6 +7,7 @@ import { MerchantDashboardComponent } from './features/merchant/dashboard/dashbo
 import { MerchantListComponent } from './features/basis/merchants/merchant-list/merchant-list.component';
 import { MerchantFormComponent } from './features/basis/merchants/merchant-form/merchant-form.component';
 import { MerchantDetailsComponent } from './features/shared/merchant-details/merchant-details.component';
+import { MerchantAdminFormComponent } from './features/shared/merchant-admin-form/merchant-admin-form.component';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -17,7 +18,14 @@ const routes: Routes = [
       { path: '', component: BasisDashboardComponent },
       { path: 'merchants', component: MerchantListComponent },
       { path: 'merchants/new', component: MerchantFormComponent },
-      { path: 'merchants/:id', component: MerchantDetailsComponent },
+      { 
+        path: 'merchants/:id', 
+        component: MerchantDetailsComponent,
+        children: [
+          { path: '', redirectTo: 'admins/new', pathMatch: 'full' },
+          { path: 'admins/new', component: MerchantAdminFormComponent }
+        ]
+      },
       { path: 'merchants/:id/edit', component: MerchantFormComponent },
       // Other basis routes
     ]
@@ -27,7 +35,14 @@ const routes: Routes = [
     component: LayoutComponent,
     children: [
       { path: '', component: MerchantDashboardComponent },
-      { path: 'settings', component: MerchantDetailsComponent },
+      { 
+        path: 'settings', 
+        component: MerchantDetailsComponent,
+        children: [
+          { path: '', redirectTo: 'admins/new', pathMatch: 'full' },
+          { path: 'admins/new', component: MerchantAdminFormComponent }
+        ]
+      },
       // Other merchant routes
     ]
   },
