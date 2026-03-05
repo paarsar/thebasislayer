@@ -17,8 +17,8 @@ export class MerchantDetailsDashboardComponent implements OnInit {
   loadingCampaigns = true;
 
   constructor(
-    private route: ActivatedRoute, 
-    private router: Router, 
+    private route: ActivatedRoute,
+    private router: Router,
     private authService: AuthService,
     private campaignService: CampaignService
   ) {}
@@ -72,9 +72,14 @@ export class MerchantDetailsDashboardComponent implements OnInit {
     this.router.navigate(['admins/new'], { relativeTo: this.route.parent });
   }
 
+  editAdmin(adminId: string): void {
+    // Navigate to the relative edit route
+    this.router.navigate(['admins', adminId, 'edit'], { relativeTo: this.route.parent });
+  }
+
   addCampaign(): void {
-    // Navigate to absolute or relative campaign creation route.
-    // Spec assumes /merchant/campaigns/new or something similar
-    this.router.navigate(['/merchant/campaigns/new']);
+    // Navigate to the relative 'campaigns/new' route
+    console.log('Navigating to campaign creation route...');
+    this.router.navigate(['campaigns/new'], { relativeTo: this.route.parent });
   }
 }
