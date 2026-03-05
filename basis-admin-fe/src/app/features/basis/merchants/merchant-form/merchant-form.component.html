@@ -72,11 +72,39 @@
         </div>
         <div class="card-body">
           <div class="text-center mb-4">
-            <img [src]="merchantForm.get('logo_url')?.value || 'https://via.placeholder.com/150?text=No+Logo'" 
-                 class="img-fluid rounded mb-2" alt="Merchant Logo" style="max-height: 150px;">
+            <img [src]="merchantForm.get('logo_url')?.value || 'https://via.placeholder.com/150?text=Blank+Logo'" 
+                 class="img-fluid rounded mb-2" alt="Merchant Logo" style="max-height: 150px;" *ngIf="!imageChangedEvent">
             <h5 class="font-weight-bold">{{ merchantForm.get('name')?.value || 'New Merchant' }}</h5>
             <p class="text-muted mb-0"><code>{{ merchantForm.get('slug')?.value || 'no-slug-yet' }}</code></p>
           </div>
+
+          <!-- LOGO UPLOAD SECTION -->
+          <div class="mb-3 text-start">
+             <label class="form-label small fw-bold">Upload Logo</label>
+             <input type="file" (change)="fileChangeEvent($event)" class="form-control form-control-sm mb-2" accept="image/*" *ngIf="!imageChangedEvent">
+             <div *ngIf="imageChangedEvent">
+                 <image-cropper
+                     [imageChangedEvent]="imageChangedEvent"
+                     [maintainAspectRatio]="true"
+                     [aspectRatio]="1 / 1"
+                     format="png"
+                     [transform]="{scale: scale, rotate: rotation}"
+                     (imageCropped)="imageCropped($event)"
+                     style="max-height: 200px;"></image-cropper>
+                 
+                 <div class="d-flex justify-content-center mt-2 mb-2">
+                     <button type="button" class="btn btn-sm btn-outline-secondary me-1" (click)="rotateLeft()" title="Rotate Left"><i class="fas fa-undo"></i></button>
+                     <button type="button" class="btn btn-sm btn-outline-secondary me-1" (click)="rotateRight()" title="Rotate Right"><i class="fas fa-redo"></i></button>
+                     <button type="button" class="btn btn-sm btn-outline-secondary me-1" (click)="zoomOut()" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                     <button type="button" class="btn btn-sm btn-outline-secondary me-1" (click)="zoomIn()" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                 </div>
+                 
+                 <div class="d-flex justify-content-center">
+                     <button type="button" class="btn btn-sm btn-secondary" (click)="cancelUpload()">Clear Upload</button>
+                 </div>
+             </div>
+          </div>
+
           <hr>
           <div>
             <strong>Status:</strong>
